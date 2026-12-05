@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftReceipt Pro — Instant Sales Receipt, Tax Invoice & Official Receipt Generator</title>
+    <meta name="description" content="Generate professional, print-ready invoices, sales receipts, and official payment vouchers in seconds—with 10 global currencies, automatic amount-in-words, digital signatures, and zero recurring fees.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#2563eb',
+                            emerald: '#10b981',
+                            slate: '#020617'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Gumroad Overlay Script (optional smooth modal checkout support) -->
+    <script src="https://gumroad.com/js/gumroad.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(16, 185, 129, 0.08) 40%, rgba(2, 6, 23, 0) 75%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- STICKY NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-bold text-base group-hover:scale-105 transition">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-white">SwiftReceipt <span class="text-emerald-400">Pro</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-white transition">Features</a>
+                <a href="#currencies" class="hover:text-white transition">Global Currencies</a>
+                <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+                <a href="#comparison" class="hover:text-white transition">Why SwiftReceipt</a>
+                <a href="#faq" class="hover:text-white transition">FAQ</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://muhammadriadi.gumroad.com/l/Swift-Receipt-Pro?wanted=true" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <span>Get Instant Access</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden hero-glow pt-14 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-800/60">
+        <!-- Subtle background grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-25 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Copy & CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-medium text-emerald-400 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        100% Offline Standalone Web App • One-Time Payment
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12]">
+                        Create Crisp <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400">Invoices & Receipts</span> in Seconds.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                        Stop wrestling with clunky Word templates or paying endless monthly SaaS subscriptions. Generate print-ready <strong class="text-white font-semibold">Sales Receipts</strong>, <strong class="text-white font-semibold">Tax Invoices</strong>, and <strong class="text-white font-semibold">Official Receipts</strong> with 10 global currencies, auto amount-in-words, and digital signatures.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://muhammadriadi.gumroad.com/l/Swift-Receipt-Pro?wanted=true" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-500 hover:from-blue-500 hover:to-emerald-400 text-white font-bold text-base shadow-xl shadow-blue-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-bolt text-amber-300"></i>
+                            <span>Download SwiftReceipt Pro Now</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#preview-showcase"
+                           class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-eye text-blue-400"></i>
+                            <span>See Live Document Output</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Signals -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-400">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-emerald-400"></i> No Monthly Subscriptions</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-emerald-400"></i> Works on Windows, Mac & Mobile</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-emerald-400"></i> Instant Digital Download</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive-Look Floating Mockup -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <!-- Glow backdrop -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-blue-600/30 to-emerald-500/30 rounded-3xl blur-2xl opacity-80"></div>
+                        
+                        <!-- Floating Currency Pill -->
+                        <div class="absolute -left-4 sm:-left-6 bottom-12 z-20 bg-slate-900/95 border border-emerald-500/40 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5">
+                            <span class="text-blue-400 font-bold">$</span>
+                            <span class="text-slate-300 font-bold">€</span>
+                            <span class="text-emerald-400 font-bold">£</span>
+                            <span class="text-amber-400 font-bold">¥</span>
+                            <span class="text-[11px] text-slate-400 font-medium border-l border-slate-700 pl-2">10 Currencies</span>
+                        </div>
+
+                        <!-- Floating Badge Top Right -->
+                        <div class="absolute -right-3 sm:-right-5 -top-4 z-20 w-14 h-14 rounded-2xl bg-slate-900 border border-emerald-500/50 shadow-xl flex items-center justify-center text-emerald-400 text-2xl">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        </div>
+
+                        <!-- Document Card Mockup -->
+                        <div class="relative bg-white text-slate-900 rounded-2xl shadow-2xl p-6 border border-slate-200">
+                            <div class="flex justify-between items-start pb-4 border-b border-slate-200">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm font-bold">
+                                        <i class="fa-solid fa-receipt"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-xs uppercase tracking-wider text-blue-700">Apex Digital Studio</div>
+                                        <div class="text-[10px] text-slate-500">Austin, TX • USA</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold tracking-wider">TAX INVOICE</span>
+                            </div>
+
+                            <div class="my-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex justify-between items-center">
+                                <div>
+                                    <div class="text-[9px] uppercase font-bold text-slate-400">Bill To</div>
+                                    <div class="text-xs font-bold text-slate-800">Northstar Ventures Ltd.</div>
+                                    <div class="text-[10px] text-slate-500">London, United Kingdom</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-extrabold">PAID</span>
+                            </div>
+
+                            <div class="space-y-2 text-xs border-b border-slate-200 pb-3">
+                                <div class="flex justify-between text-[10px] font-semibold text-slate-400 uppercase">
+                                    <span>Service Description</span>
+                                    <span>Amount</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1">
+                                    <span class="font-medium text-slate-700">Full-Stack Web App Build</span>
+                                    <span class="font-semibold text-slate-900">$1,200.00</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1">
+                                    <span class="font-medium text-slate-700">SEO & Speed Audit (2x)</span>
+                                    <span class="font-semibold text-slate-900">$350.00</span>
+                                </div>
+                                <div class="flex justify-between items-center py-1">
+                                    <span class="font-medium text-slate-700">Cloud Server Setup</span>
+                                    <span class="font-semibold text-slate-900">$150.00</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-3 flex justify-between items-center">
+                                <div>
+                                    <div class="text-[9px] text-slate-400 uppercase font-semibold">Amount in Words</div>
+                                    <div class="text-[10px] italic font-medium text-slate-600">One Thousand Seven Hundred US Dollars Only</div>
+                                </div>
+                                <div class="px-3.5 py-2 rounded-lg bg-blue-600 text-white font-bold text-sm shadow">
+                                    $1,700.00
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BUILT FOR GLOBAL COMMERCE BAR -->
+    <section id="currencies" class="bg-slate-900/60 border-b border-slate-800/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-4">
+                Built-in Multi-Currency Formatting & Automatic Legal Words For
+            </p>
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇺🇸 USD ($)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇪🇺 EUR (€)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇬🇧 GBP (£)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇦🇺 AUD (A$)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇨🇦 CAD (C$)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇸🇬 SGD (S$)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇲🇾 MYR (RM)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇯🇵 JPY (¥)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇮🇳 INR (₹)</span>
+                <span class="px-3.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200">🇮🇩 IDR (Rp)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE FEATURES GRID -->
+    <section id="features" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Everything You Need</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    A Complete Billing Studio Inside One Lightweight File
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Designed for speed, clarity, and total ownership. Every essential feature to bill clients professionally without bloat.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-blue-500/50 transition group">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">3-in-1 Document Modes</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Switch effortlessly between <strong class="text-slate-200">Sales Receipt</strong>, <strong class="text-slate-200">Tax Invoice</strong> (with Due Date tracking), and <strong class="text-slate-200">Official Receipt</strong> with a single click.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/50 transition group">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-600/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-spell-check"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Auto "Amount in Words"</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Issuing an Official Receipt? SwiftReceipt Pro automatically converts your grand total into proper English legal wording (e.g., <em>"Four Hundred Fifty US Dollars Only"</em>).
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-purple-500/50 transition group">
+                    <div class="w-11 h-11 rounded-xl bg-purple-600/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-print"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">A4/Letter & 80mm Thermal</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Generate full-page corporate A4/Letter invoices or flip instantly to a compact <strong class="text-slate-200">80mm Thermal Receipt</strong> layout built for POS counter printers.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-rose-500/50 transition group">
+                    <div class="w-11 h-11 rounded-xl bg-rose-600/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-signature"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Digital Signature & Stamps</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Sign directly on the canvas with your mouse or finger, upload your company logo, and stamp documents with crisp <strong class="text-emerald-400">PAID</strong> or <strong class="text-rose-400">UNPAID</strong> badges.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-amber-500/50 transition group">
+                    <div class="w-11 h-11 rounded-xl bg-amber-600/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-file-export"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">PDF, PNG & WhatsApp Share</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Export high-resolution <strong class="text-slate-200">PDF</strong> files, crisp <strong class="text-slate-200">PNG</strong> images, print directly, or send formatted itemized summaries straight to your client's <strong class="text-emerald-400">WhatsApp</strong>.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/50 transition group">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-600/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% Private & Offline-Ready</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Your client data never touches external servers. Runs locally in your browser with local history saving, zero sign-ups, and zero recurring fees.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DOCUMENT MODES SHOWCASE -->
+    <section id="preview-showcase" class="py-20 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Live Format Switcher</span>
+                <h2 class="text-3xl font-extrabold text-white">Preview All 3 Document Styles</h2>
+                <p class="text-sm text-slate-400">Click any tab below to see how SwiftReceipt Pro adapts headings, fields, and legal wording automatically.</p>
+            </div>
+
+            <!-- Interactive Tabs -->
+            <div class="flex justify-center gap-3 mb-8 flex-wrap">
+                <button onclick="switchShowcase('invoice')" id="tab-invoice" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-lg shadow-blue-600/25 transition">
+                    <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i> Tax Invoice
+                </button>
+                <button onclick="switchShowcase('receipt')" id="tab-receipt" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-receipt mr-1.5"></i> Sales Receipt
+                </button>
+                <button onclick="switchShowcase('voucher')" id="tab-voucher" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-stamp mr-1.5"></i> Official Receipt
+                </button>
+            </div>
+
+            <!-- Showcase Container -->
+            <div id="showcase-display" class="max-w-3xl mx-auto bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-10 border border-slate-200 transition-all">
+                <!-- Populated by script -->
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS (3 STEPS) -->
+    <section id="how-it-works" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Simple Workflow</span>
+                <h2 class="text-3xl font-extrabold text-white">From Blank Screen to Client PDF in 30 Seconds</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="relative bg-slate-900/70 border border-slate-800 rounded-2xl p-7 text-center">
+                    <div class="w-12 h-12 rounded-full bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-5 shadow-lg shadow-blue-600/30">1</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Open in Any Browser</h3>
+                    <p class="text-sm text-slate-400">Double-click <code class="text-blue-300 bg-slate-800 px-1.5 py-0.5 rounded text-xs">SwiftReceipt_Pro_International.html</code> to launch instantly on Chrome, Safari, Edge, or Firefox—no installation required.</p>
+                </div>
+
+                <div class="relative bg-slate-900/70 border border-slate-800 rounded-2xl p-7 text-center">
+                    <div class="w-12 h-12 rounded-full bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-600/30">2</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Customize & Sign</h3>
+                    <p class="text-sm text-slate-400">Pick your currency, upload your logo, enter client & item details, set tax/discounts, and draw your digital signature right on screen.</p>
+                </div>
+
+                <div class="relative bg-slate-900/70 border border-slate-800 rounded-2xl p-7 text-center">
+                    <div class="w-12 h-12 rounded-full bg-purple-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-5 shadow-lg shadow-purple-600/30">3</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Export or Print</h3>
+                    <p class="text-sm text-slate-400">Download a crisp A4/Letter or 80mm Thermal PDF, save as PNG, print directly, or send via WhatsApp in a single click.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON & WHO IT'S FOR -->
+    <section id="comparison" class="py-20 bg-slate-900/40 border-y border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Who it's for -->
+                <div class="space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Built For Real Businesses</span>
+                    <h2 class="text-3xl font-extrabold text-white">Who Uses SwiftReceipt Pro?</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Whether you work solo from a laptop or serve walk-in customers at a counter, SwiftReceipt Pro adapts to your daily workflow.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex items-center gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                            <i class="fa-solid fa-laptop-code text-blue-400 w-5 text-center"></i>
+                            <span><strong>Freelancers & Consultants</strong> billing international clients</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                            <i class="fa-solid fa-palette text-purple-400 w-5 text-center"></i>
+                            <span><strong>Digital Agencies, Web Developers & Designers</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                            <i class="fa-solid fa-store text-emerald-400 w-5 text-center"></i>
+                            <span><strong>E-Commerce Sellers, Boutiques & Local Retail Shops</strong></span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+                            <i class="fa-solid fa-screwdriver-wrench text-amber-400 w-5 text-center"></i>
+                            <span><strong>Repair Services, Clinics, Coaches & Tutoring Centers</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Comparison Table -->
+                <div class="glass-card rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="p-6 bg-slate-900 border-b border-slate-800">
+                        <h3 class="text-lg font-bold text-white">SwiftReceipt Pro vs. Monthly Invoicing SaaS</h3>
+                        <p class="text-xs text-slate-400 mt-1">Keep 100% of your hard-earned revenue.</p>
+                    </div>
+                    <div class="p-6">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-800 text-xs uppercase text-slate-400">
+                                    <th class="py-3 text-left">Feature</th>
+                                    <th class="py-3 text-center text-emerald-400 font-bold">SwiftReceipt Pro</th>
+                                    <th class="py-3 text-center">Typical SaaS</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/70 text-xs sm:text-sm">
+                                <tr>
+                                    <td class="py-3.5 text-slate-300">Pricing Model</td>
+                                    <td class="py-3.5 text-center font-bold text-emerald-400">One-Time Payment</td>
+                                    <td class="py-3.5 text-center text-rose-400">$15–$30 / month</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 text-slate-300">Works Offline</td>
+                                    <td class="py-3.5 text-center text-emerald-400"><i class="fa-solid fa-check"></i> Yes</td>
+                                    <td class="py-3.5 text-center text-slate-500"><i class="fa-solid fa-xmark"></i> No</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 text-slate-300">Account / Login Required</td>
+                                    <td class="py-3.5 text-center text-emerald-400">None</td>
+                                    <td class="py-3.5 text-center text-slate-400">Mandatory</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 text-slate-300">10 Global Currencies</td>
+                                    <td class="py-3.5 text-center text-emerald-400"><i class="fa-solid fa-check"></i> Included</td>
+                                    <td class="py-3.5 text-center text-slate-400">Often Paid Tier</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 text-slate-300">A4 + 80mm Thermal POS</td>
+                                    <td class="py-3.5 text-center text-emerald-400"><i class="fa-solid fa-check"></i> Both Included</td>
+                                    <td class="py-3.5 text-center text-slate-400">Limited</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3.5 text-slate-300">Client Data Privacy</td>
+                                    <td class="py-3.5 text-center text-emerald-400">100% Local on Device</td>
+                                    <td class="py-3.5 text-center text-slate-400">Stored on 3rd-Party Cloud</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING / CHECKOUT CTA SECTION -->
+    <section id="pricing" class="py-24 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-blue-500/40 shadow-2xl shadow-blue-900/20 p-8 sm:p-12 text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-300 text-xs font-bold uppercase tracking-wider">
+                    Lifetime License • Instant Download
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                    Get SwiftReceipt Pro Today
+                </h2>
+
+                <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
+                    One simple purchase gives you unlimited lifetime usage across all your devices. No hidden fees, no renewals, no subscriptions ever.
+                </p>
+
+                <div class="max-w-md mx-auto bg-slate-950/90 border border-slate-800 rounded-2xl p-6 text-left space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">What’s Included in Your Download:</div>
+                    <div class="flex items-start gap-2.5 text-sm text-slate-200">
+                        <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                        <span><strong>SwiftReceipt_Pro_International.html</strong> — Complete standalone web application</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 text-sm text-slate-200">
+                        <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                        <span>All 3 document generators (<strong>Sales Receipt, Tax Invoice, Official Receipt</strong>)</span>
+                    </div>
+                    <div class="flex items-start gap-2.5 text-sm text-slate-200">
+                        <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                        <span>10 international currencies + auto English <strong>Amount in Words</strong></span>
+                    </div>
+                    <div class="flex items-start gap-2.5 text-sm text-slate-200">
+                        <i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i>
+                        <span>Unlimited PDF, PNG, A4/Letter & 80mm Thermal exports</span>
+                    </div>
+                </div>
+
+                <div class="pt-3">
+                    <a href="https://muhammadriadi.gumroad.com/l/Swift-Receipt-Pro?wanted=true" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-3 w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-500 hover:from-blue-500 hover:to-emerald-400 text-white font-extrabold text-lg shadow-2xl shadow-emerald-600/30 transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-lock text-sm"></i>
+                        <span>Buy & Download on Gumroad</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <p class="text-xs text-slate-400 mt-3">
+                        <i class="fa-solid fa-shield text-emerald-400 mr-1"></i> Secure checkout via Gumroad • Instant file delivery after payment
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-16 border-t border-slate-800/80 bg-slate-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-10">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Do I need to install any software or pay for hosting?</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">No. SwiftReceipt Pro is delivered as a single self-contained HTML application file. Just double-click it to open in any modern web browser on Windows, macOS, Linux, iPad, or Android.</p>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Does it work without an internet connection?</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Yes! Once loaded, all calculations, currency formatting, digital signature drawing, and document previews run 100% locally in your browser.</p>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Can I upload my own company logo and customize colors?</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Yes. You can upload any PNG/JPG logo, switch between Royal Blue, Emerald, and Slate Dark themes, and customize all business details, tax percentages, discounts, and payment notes.</p>
+                </div>
+                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+                    <h3 class="font-bold text-white text-sm sm:text-base mb-1.5">Is there a limit on how many invoices or receipts I can create?</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Zero limits. Create and export as many invoices, sales receipts, and official payment vouchers as your business needs forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-10 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 space-y-3">
+            <div class="flex items-center justify-center gap-2 text-slate-300 font-bold text-sm">
+                <i class="fa-solid fa-receipt text-emerald-400"></i> SwiftReceipt Pro
+            </div>
+            <p>Instant Sales Receipt, Tax Invoice & Official Receipt Generator for Global Businesses.</p>
+            <p>&copy; 2026 SwiftReceipt Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SHOWCASE SCRIPT -->
+    <script>
+        const showcaseTemplates = {
+            invoice: `
+                <div class="flex justify-between items-start pb-4 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-lg font-bold uppercase text-blue-700">Apex Digital Studio LLC</h3>
+                        <p class="text-xs text-slate-500">742 Evergreen Terrace, Suite 200, Austin, TX 78701, USA</p>
+                        <p class="text-xs text-slate-500">+1 (512) 555-0198</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-3 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold mb-2">TAX INVOICE</span>
+                        <div class="text-xs text-slate-600"><strong>Invoice No:</strong> INV-2026-089</div>
+                        <div class="text-xs text-slate-600"><strong>Issue Date:</strong> 2026-12-05</div>
+                        <div class="text-xs text-rose-600 font-medium"><strong>Due Date:</strong> 2026-12-19</div>
+                    </div>
+                </div>
+                <div class="my-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Bill To:</span>
+                        <p class="font-bold text-slate-900 text-sm">Michael Carter (Northstar Ventures)</p>
+                        <p class="text-slate-600">221B Baker Street, London NW1 6XE, United Kingdom</p>
+                    </div>
+                    <span class="px-3 py-1 rounded bg-rose-50 text-rose-700 border border-rose-300 text-xs font-extrabold">UNPAID</span>
+                </div>
+                <table class="w-full text-xs text-left border-collapse my-4">
+                    <thead>
+                        <tr class="bg-blue-700 text-white">
+                            <th class="py-2 px-3 rounded-l-md">#</th>
+                            <th class="py-2 px-3">Item / Service Description</th>
+                            <th class="py-2 px-3 text-center">Qty</th>
+                            <th class="py-2 px-3 text-right">Unit Price</th>
+                            <th class="py-2 px-3 text-right rounded-r-md">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr><td class="py-2.5 px-3">1</td><td class="py-2.5 px-3 font-medium">Full-Stack Web Application Development</td><td class="py-2.5 px-3 text-center">1</td><td class="py-2.5 px-3 text-right">$1,200.00</td><td class="py-2.5 px-3 text-right font-semibold">$1,200.00</td></tr>
+                        <tr><td class="py-2.5 px-3">2</td><td class="py-2.5 px-3 font-medium">SEO & Performance Optimization Audit</td><td class="py-2.5 px-3 text-center">2</td><td class="py-2.5 px-3 text-right">$175.00</td><td class="py-2.5 px-3 text-right font-semibold">$350.00</td></tr>
+                    </tbody>
+                </table>
+                <div class="flex justify-end pt-3 border-t border-slate-200">
+                    <div class="w-60 space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-600"><span>Subtotal:</span><span>$1,550.00</span></div>
+                        <div class="flex justify-between text-slate-600"><span>Tax / VAT (10%):</span><span>+$155.00</span></div>
+                        <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-blue-700 text-white font-bold text-sm">
+                            <span>Total Due:</span><span>$1,705.00</span>
+                        </div>
+                    </div>
+                </div>
+            `,
+            receipt: `
+                <div class="flex justify-between items-start pb-4 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-lg font-bold uppercase text-emerald-700">Boutique Roasters & Co.</h3>
+                        <p class="text-xs text-slate-500">118 Mercer Street, New York, NY 10012, USA</p>
+                        <p class="text-xs text-slate-500">+1 (212) 555-0174</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-3 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold mb-2">SALES RECEIPT</span>
+                        <div class="text-xs text-slate-600"><strong>Receipt No:</strong> RCP-2026-412</div>
+                        <div class="text-xs text-slate-600"><strong>Issue Date:</strong> 2026-12-05</div>
+                    </div>
+                </div>
+                <div class="my-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Customer:</span>
+                        <p class="font-bold text-slate-900 text-sm">Sarah Jenkins</p>
+                        <p class="text-slate-600">+1 (415) 555-0143</p>
+                    </div>
+                    <span class="px-3 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-xs font-extrabold">PAID</span>
+                </div>
+                <table class="w-full text-xs text-left border-collapse my-4">
+                    <thead>
+                        <tr class="bg-emerald-700 text-white">
+                            <th class="py-2 px-3 rounded-l-md">#</th>
+                            <th class="py-2 px-3">Item Description</th>
+                            <th class="py-2 px-3 text-center">Qty</th>
+                            <th class="py-2 px-3 text-right">Unit Price</th>
+                            <th class="py-2 px-3 text-right rounded-r-md">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr><td class="py-2.5 px-3">1</td><td class="py-2.5 px-3 font-medium">Single Origin Espresso Beans (1kg)</td><td class="py-2.5 px-3 text-center">2</td><td class="py-2.5 px-3 text-right">$32.00</td><td class="py-2.5 px-3 text-right font-semibold">$64.00</td></tr>
+                        <tr><td class="py-2.5 px-3">2</td><td class="py-2.5 px-3 font-medium">Ceramic Pour-Over Dripper Set</td><td class="py-2.5 px-3 text-center">1</td><td class="py-2.5 px-3 text-right">$45.00</td><td class="py-2.5 px-3 text-right font-semibold">$45.00</td></tr>
+                    </tbody>
+                </table>
+                <div class="flex justify-end pt-3 border-t border-slate-200">
+                    <div class="w-60 space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-600"><span>Subtotal:</span><span>$109.00</span></div>
+                        <div class="flex justify-between text-rose-600"><span>Discount:</span><span>-$9.00</span></div>
+                        <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-emerald-700 text-white font-bold text-sm">
+                            <span>Total Paid:</span><span>$100.00</span>
+                        </div>
+                    </div>
+                </div>
+            `,
+            voucher: `
+                <div class="flex justify-between items-start pb-4 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-lg font-bold uppercase text-slate-900">Vanguard Consulting Group</h3>
+                        <p class="text-xs text-slate-500">100 Bishopsgate, London EC2N 4AG, United Kingdom</p>
+                        <p class="text-xs text-slate-500">+44 20 7946 0882</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-block px-3 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold mb-2">OFFICIAL RECEIPT</span>
+                        <div class="text-xs text-slate-600"><strong>Voucher No:</strong> OR-2026-019</div>
+                        <div class="text-xs text-slate-600"><strong>Issue Date:</strong> 2026-12-05</div>
+                    </div>
+                </div>
+                <div class="my-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Received With Thanks From:</span>
+                        <p class="font-bold text-slate-900 text-sm">Horizon Logistics UK Ltd.</p>
+                    </div>
+                    <span class="px-3 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-xs font-extrabold">PAID</span>
+                </div>
+                <div class="my-4 p-3.5 rounded-xl border border-dashed border-amber-300 bg-amber-50/70">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block mb-0.5">The Sum Of (Amount in Words):</span>
+                    <p class="text-xs font-bold italic text-slate-900"># Two Thousand Five Hundred Pounds Sterling Only #</p>
+                </div>
+                <table class="w-full text-xs text-left border-collapse my-4">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="py-2 px-3 rounded-l-md">#</th>
+                            <th class="py-2 px-3">Payment Description</th>
+                            <th class="py-2 px-3 text-center">Qty</th>
+                            <th class="py-2 px-3 text-right">Unit Price</th>
+                            <th class="py-2 px-3 text-right rounded-r-md">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr><td class="py-2.5 px-3">1</td><td class="py-2.5 px-3 font-medium">Q4 Financial Advisory Retainer Settlement</td><td class="py-2.5 px-3 text-center">1</td><td class="py-2.5 px-3 text-right">£2,500.00</td><td class="py-2.5 px-3 text-right font-semibold">£2,500.00</td></tr>
+                    </tbody>
+                </table>
+                <div class="flex justify-end pt-3 border-t border-slate-200">
+                    <div class="w-60">
+                        <div class="flex justify-between items-center py-2 px-3 rounded-lg bg-slate-900 text-white font-bold text-sm">
+                            <span>Total Received:</span><span>£2,500.00</span>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        function switchShowcase(type) {
+            ['invoice', 'receipt', 'voucher'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === type) {
+                    btn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-lg shadow-blue-600/25 transition";
+                } else {
+                    btn.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition";
+                }
+            });
+            document.getElementById('showcase-display').innerHTML = showcaseTemplates[type];
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            switchShowcase('invoice');
+        });
+    </script>
+</body>
+</html>
